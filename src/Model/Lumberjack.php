@@ -4,6 +4,7 @@ namespace SilverStripe\Lumberjack\Model;
 
 use Exception;
 use SilverStripe\Admin\LeftAndMain;
+use SilverStripe\CMS\Controllers\PageTreeController;
 use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\Control\Controller;
 use SilverStripe\Core\Config\Config;
@@ -228,6 +229,12 @@ class Lumberjack extends Extension
     protected function shouldFilter()
     {
         $controller = Controller::curr();
+
+        // The React tree view loads the page tree from PageTreeController, which is not a LeftAndMain.
+        // Every action of PageTreeController returns tree data, so this method does not check the action.
+        if ($controller instanceof PageTreeController) {
+            return true;
+        }
 
         // relevant only for CMS
         if (!($controller instanceof LeftAndMain)) {
