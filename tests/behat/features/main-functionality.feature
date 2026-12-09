@@ -30,11 +30,13 @@ Feature: Main functionality
   Scenario: Sitetree tree view - default method
     Given I go to "/admin/pages"
     Then I should see "Regular parent" in the tree
-      And I should see "regular child 1" in the tree
+      And I should see "Lumberjack parent page" in the tree
+    When I expand "Regular parent" in the tree
+    Then I should see "regular child 1" in the tree
       And I should see "regular child 2" in the tree
       And I should see "regular child 3" in the tree
-      And I should see "Lumberjack parent page" in the tree
-      And I should see "Lumberjack shown child 1" in the tree
+    When I expand "Lumberjack parent page" in the tree
+    Then I should see "Lumberjack shown child 1" in the tree
       And I should see "Lumberjack shown child 2" in the tree
       And I should not see "Lumberjack hidden child" in the tree
     When I click on "Lumberjack parent page" in the tree
@@ -47,11 +49,13 @@ Feature: Main functionality
     Given I have a config file "legacy-tree-method.yml"
       And I go to "/admin/pages"
     Then I should see "Regular parent" in the tree
-      And I should see "regular child 1" in the tree
+      And I should see "Lumberjack parent page" in the tree
+    When I expand "Regular parent" in the tree
+    Then I should see "regular child 1" in the tree
       And I should see "regular child 2" in the tree
       And I should see "regular child 3" in the tree
-      And I should see "Lumberjack parent page" in the tree
-      And I should see "Lumberjack shown child 1" in the tree
+    When I expand "Lumberjack parent page" in the tree
+    Then I should see "Lumberjack shown child 1" in the tree
       And I should see "Lumberjack shown child 2" in the tree
       And I should not see "Lumberjack hidden child" in the tree
     When I click on "Lumberjack parent page" in the tree

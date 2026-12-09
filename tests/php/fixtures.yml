@@ -2,3 +2,23 @@ SilverStripe\Lumberjack\Tests\Stub\SiteTree\LumberjackStub:
   standard:
     URLSegment: 'standard'
     Title: 'Standard'
+  holder:
+    URLSegment: 'holder'
+    Title: 'Holder'
+  hiddenOnlyHolder:
+    URLSegment: 'hidden-only-holder'
+    Title: 'Hidden only holder'
+SilverStripe\Lumberjack\Tests\Stub\SiteTree\LumberjackShownStub:
+  shownChild:
+    URLSegment: 'shown-child'
+    Title: 'Shown child'
+    Parent: =>SilverStripe\Lumberjack\Tests\Stub\SiteTree\LumberjackStub.holder
+SilverStripe\Lumberjack\Tests\Stub\SiteTree\LumberjackHiddenStub:
+  hiddenChild:
+    URLSegment: 'hidden-child'
+    Title: 'Hidden child'
+    Parent: =>SilverStripe\Lumberjack\Tests\Stub\SiteTree\LumberjackStub.holder
+  onlyChild:
+    URLSegment: 'only-child'
+    Title: 'Only child'
+    Parent: =>SilverStripe\Lumberjack\Tests\Stub\SiteTree\LumberjackStub.hiddenOnlyHolder
